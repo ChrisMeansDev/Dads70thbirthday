@@ -1,0 +1,51 @@
+/* index.css */
+
+/* Body and general styling */
+body {
+  margin: 0;
+  font-family: 'Bubblegum Sans', cursive;
+  background: radial-gradient(circle at center, #ff00cc, #ffcc00, #00ccff, #ccff00, #ff6600);
+  background-size: 400% 400%;
+  animation: swirl 20s ease infinite;
+  color: white;
+  text-align: center;
+  padding: 50px;
+}
+
+/* Title */
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+/* Keyframes for background animation */
+@keyframes swirl {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Button styling */
+.button {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  padding: 10px 20px;
+  font-size: 1.2em;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Optional: paragraph styling */
+p {
+  font-size: 1.5em;
+  margin-bottom: 30px;
+}
+h1, p {
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}

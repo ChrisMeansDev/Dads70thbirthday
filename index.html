@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papa Bernie's Birthday Celebration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Bubblegum+Sans&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- TIE-DYE BACKGROUND --- */
+    body {
+      margin: 0;
+      padding: 50px;
+      font-family: 'Bubblegum Sans', cursive;
+      background: radial-gradient(circle at center, #ff00cc, #ffcc00, #00ccff, #ccff00, #ff6600);
+      background-size: 400% 400%;
+      animation: swirl 20s ease infinite;
+      color: #111;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    @keyframes swirl {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* --- HEADER TEXT --- */
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3em;
+      text-shadow: 3px 3px 10px rgba(255,255,255,0.6);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 5px rgba(255,255,255,0.5);
+    }
+
+    /* --- BUTTON --- */
+    .button {
+      background: linear-gradient(45deg, #fff6, #fff9);
+      border: 2px solid #222;
+      padding: 12px 25px;
+      font-size: 1.2em;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #111;
+      font-weight: bold;
+      margin: 10px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .button:hover {
+      background-color: rgba(255, 255, 255, 0.7);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255,255,255,0.8);
+    }
+
+    /* --- FORM CONTAINER --- */
+    .form-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    /* Swirling tie-dye overlay behind form */
+    .form-bg {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 105%;
+      height: 110%;
+      background: radial-gradient(circle at 30% 30%, #ff00cc99, #ffcc0099, #00ccff99, #ccff0099, #ff660099);
+      background-size: 400% 400%;
+      filter: blur(50px);
+      border-radius: 30px;
+      animation: tieDyeFlow 15s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes tieDyeFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Google Form iframe styling */
+    iframe {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.85); /* slightly see-through to blend */
+      backdrop-filter: blur(12px); /* glass effect */
+      border-radius: 25px;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.4),
+                  0 0 60px rgba(255, 204, 0, 0.3),
+                  0 0 90px rgba(255, 0, 204, 0.3);
+      padding: 20px;
+      width: 100%;
+      max-width: 680px;
+      height: 850px;
+      border: none;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    iframe:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 50px rgba(255, 255, 255, 0.6),
+                  0 0 80px rgba(0, 204, 255, 0.4),
+                  0 0 120px rgba(255, 102, 0, 0.4);
+    }
+
+    /* --- AUDIO ELEMENT --- */
+    audio {
+      display: none;
+    }
+
+  </style>
+</head>
+
+<body>
+  <h1>Welcome to Papa Bernie's Birthday Celebration!</h1>
+  <p>Papa Bernie is turning 70!!! RSVP below and enjoy some bluegrass vibes!</p>
+
+  <!-- Play/Pause Music Button -->
+  <button id="musicButton" class="button">▶ Play Music</button>
+<source src="/audio/banjo.mp3" type="audio/mpeg">
+
+  <!-- RSVP Form Embed -->
+  <div class="form-container">
+    <div class="form-bg"></div>
+    <iframe 
+      src="https://docs.google.com/forms/d/e/1FAIpQLSekANkZtPi5BH0A0lq31jAqNMr7Sw5UN1ZVH57m_kx4cqbdmg/viewform?embedded=true" 
+      frameborder="0" 
+      marginheight="0" 
+      marginwidth="0">
+      Loading…
+    </iframe>
+  </div>
+
+  <!-- Hidden Audio -->
+  <audio id="bgMusic" loop>
+    <source src="audio/banjo.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Play/pause toggle
+    const music = document.getElementById("bgMusic");
+    const musicButton = document.getElementById("musicButton");
+    let isPlaying = false;
+
+    musicButton.addEventListener("click", () => {
+      if (!isPlaying) {
+        music.play()
+          .then(() => {
+            isPlaying = true;
+            musicButton.textContent = "⏸ Pause Music";
+          })
+          .catch(error => {
+            alert("Your browser blocked autoplay. Click again to start the music!");
+            console.error(error);
+          });
+      } else {
+        music.pause();
+        isPlaying = false;
+        musicButton.textContent = "▶ Play Music";
+      }
+    });
+  </script>
+</body>
+</html>

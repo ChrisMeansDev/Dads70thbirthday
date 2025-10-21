@@ -1,0 +1,35 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--background);
+  color: var(--text-color);
+  transition: background 0.5s, color 0.5s;
+}
+
+.dad-name {
+  font-size: 2rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.dad-name:hover {
+  transform: scale(1.1);
+  color: var(--accent);
+}
+
+.dark-toggle {
+  padding: 0.5rem 1rem;
+  border: none;
+  cursor: pointer;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  transition: transform 0.3s ease, background 0.5s ease;
+}
+
+.dark-toggle:hover {
+  transform: scale(1.05);
+  background: var(--secondary);
+}

@@ -1,0 +1,23 @@
+/* src/styles/animations.css */
+
+/* Subtle button hover */
+button {
+  transition: transform 0.3s ease, background 0.5s ease;
+}
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+}
+
+/* Background gradient animation */
+@keyframes tieDye {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.tie-dye-bg {
+  background: linear-gradient(270deg, var(--primary), var(--secondary), var(--accent));
+  background-size: 600% 600%;
+  animation: tieDye 20s ease infinite;
+}

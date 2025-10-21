@@ -1,0 +1,19 @@
+/* src/styles/variables.css */
+
+/* Tie-dye colors */
+:root {
+  --primary: #ff6f61;
+  --secondary: #f8b400;
+  --accent: #6a0dad;
+  --background: #ffffff;
+  --text-color: #222222;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --background: #1a1a1a;
+  --text-color: #f0f0f0;
+  --primary: #ff9f43;
+  --secondary: #6c5ce7;
+  --accent: #00cec9;
+}
